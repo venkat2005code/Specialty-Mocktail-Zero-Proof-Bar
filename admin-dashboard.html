@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Savor - Specialty Mocktail Bar - Admin Dashboard">
+    <title>Savor | Admin Dashboard</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M3 2h18L12 12z'/><line x1='12' y1='12' x2='12' y2='22'/><line x1='8' y1='22' x2='16' y2='22'/></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light-mode');
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 2h18L12 12z"/>
+                        <line x1="12" y1="12" x2="12" y2="22"/>
+                        <line x1="8" y1="22" x2="16" y2="22"/>
+                    </svg>
+                    Savor
+                </a>
+            </div>
+            
+            <nav class="nav-menu">
+            <div class="nav-actions" style="display: flex; align-items: center; gap: 15px;">
+                
+                <button class="theme-toggle-btn" aria-label="Toggle light/dark mode"></button>
+                <button id="dir-toggle" class="dir-toggle-btn" aria-label="Toggle layout direction">LTR</button>
+            </div>
+            </nav>
+            <button class="hamburger" aria-label="Toggle mobile menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <ul class="sidebar-nav">
+                <li><a href="#overview" class="active">System Overview</a></li>
+                <li><a href="#metrics">Key Metrics</a></li>
+                <li><a href="#members">Member Management</a></li>
+                <li><a href="#reservations">Reservations</a></li>
+                <li><a href="#inventory">Inventory Alerts</a></li>
+                <li><a href="#staff">Staff Schedule</a></li>
+                <li style="margin-top: auto; border-top: 1px solid rgba(212,175,55,0.2); padding-top: 15px;"><a href="index.html">Exit Admin Portal</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Section 1: Header / Overview -->
+            <section id="overview" class="dash-header">
+                <div>
+                    <h1>Management Portal</h1>
+                    <p class="sub-text" style="margin-bottom: 0;">System Overview & Operational Metrics</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Metric Cards -->
+            <section id="metrics" class="dash-grid">
+                <div class="dash-card" style="text-align: center;">
+                    <h2 style="font-size: 3.5rem; margin-bottom: 0;">1,402</h2>
+                    <h3>Active Members</h3>
+                    <p class="card-small-text">Sober Social Club (+12 this week)</p>
+                </div>
+                <div class="dash-card" style="text-align: center;">
+                    <h2 style="font-size: 3.5rem; margin-bottom: 0;">24</h2>
+                    <h3>Tonight's Reservations</h3>
+                    <p class="card-small-text">Includes 4 Tasting Flights</p>
+                </div>
+                <div class="dash-card" style="text-align: center;">
+                    <h2 style="font-size: 3.5rem; margin-bottom: 0;">18</h2>
+                    <h3>Event Requests</h3>
+                    <p class="card-small-text">Pending Approval</p>
+                </div>
+            </section>
+
+            <!-- Section 2.5: Performance Metrics Charts -->
+            <section id="performance-charts" style="margin-bottom: 50px;">
+                <h2>Performance Metrics</h2>
+                <div class="dash-grid">
+                    <div class="dash-card">
+                        <h3>Weekly Reservations & Revenue</h3>
+                        <p class="card-small-text">Past 7 days performance trends.</p>
+                        <div style="width: 100%; max-height: 250px;">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <h3>Popular Mocktails (This Month)</h3>
+                        <p class="card-small-text">Order breakdown by category.</p>
+                        <div style="width: 100%; max-height: 250px;">
+                            <canvas id="popularChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Member Management -->
+            <section id="members" style="margin-bottom: 50px;">
+                <h2>Member Management</h2>
+                <div style="overflow-x: auto; background: var(--card-bg); border-radius: var(--border-radius); border: 1px solid rgba(212, 175, 55, 0.15); padding: 20px;">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Tier</th>
+                                <th>Points</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jordan Lee</td>
+                                <td>jordan.l@example.com</td>
+                                <td><span style="color: var(--accent-gold);">Gold</span></td>
+                                <td>1,250</td>
+                                <td><button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>Eleanor R.</td>
+                                <td>eleanor.r@example.com</td>
+                                <td>Platinum</td>
+                                <td>3,400</td>
+                                <td><button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>Marcus Chen</td>
+                                <td>m.chen@example.com</td>
+                                <td>Silver</td>
+                                <td>450</td>
+                                <td><button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">Edit</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 4: Upcoming Reservations -->
+            <section id="reservations" style="margin-bottom: 50px;">
+                <h2>Upcoming Reservations</h2>
+                <p class="sub-text">Tonight's schedule and tasting flight prep.</p>
+                <div class="dash-grid">
+                    <div class="dash-card">
+                        <h3>Table 4 - 7:00 PM</h3>
+                        <p class="card-small-text">Party of 2. Pre-ordered the Botanical Journey Flight.</p>
+                        <h4 style="margin-top: 20px; color: #F3CA40;">Action: Prep Ingredients</h4>
+                    </div>
+                    <div class="dash-card">
+                        <h3>Private Lounge - 8:30 PM</h3>
+                        <p class="card-small-text">Party of 6. Corporate Mixology Masterclass.</p>
+                        <h4 style="margin-top: 20px; color: #F3CA40;">Action: Assigned to Alex V.</h4>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Inventory Alerts -->
+            <section id="inventory" style="margin-bottom: 50px;">
+                <h2>Inventory Alerts</h2>
+                <p class="sub-text">Critical stock levels for botanicals and syrups.</p>
+                <div class="dash-grid">
+                    <div class="dash-card" style="border-left: 3px solid #E74C3C;">
+                        <h3 style="color: #E74C3C;">Low Stock: Yuzu Juice</h3>
+                        <p class="card-small-text">Only 2 liters remaining. Will affect Citrus Mirage orders.</p>
+                        <h4 style="margin-top: 10px; font-size: 1.1rem; color: var(--text-primary);">Supplier: Global Botanicals</h4>
+                        <button class="btn btn-secondary" style="padding: 5px 15px; font-size: 0.8rem; margin-top: 10px;">Reorder Now</button>
+                    </div>
+                    <div class="dash-card" style="border-left: 3px solid #F39C12;">
+                        <h3 style="color: #F39C12;">Low Stock: Juniper Berries</h3>
+                        <p class="card-small-text">Estimated to run out by Sunday.</p>
+                        <h4 style="margin-top: 10px; font-size: 1.1rem; color: var(--text-primary);">Supplier: Local Spice Co.</h4>
+                        <button class="btn btn-secondary" style="padding: 5px 15px; font-size: 0.8rem; margin-top: 10px;">Reorder Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Staff Schedule -->
+            <section id="staff">
+                <h2>Tonight's Staffing</h2>
+                <p class="sub-text">Assigned roles for the evening service.</p>
+                <div style="background: var(--card-bg); border: 1px solid rgba(212, 175, 55, 0.15); padding: 30px; border-radius: var(--border-radius);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 15px; margin-bottom: 15px;">
+                        <div>
+                            <h3>Alex Vance</h3>
+                            <p class="card-small-text">Role: Head Mixologist / Private Lounge</p>
+                        </div>
+                        <span style="color: var(--accent-gold); font-weight: bold;">Clocked In</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3>Sarah Jenkins</h3>
+                            <p class="card-small-text">Role: Floor Manager</p>
+                        </div>
+                        <span style="color: var(--accent-gold); font-weight: bold;">Clocked In</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Intersection Observer for scroll spy highlighting
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.dashboard-main section');
+            const navLinks = document.querySelectorAll('.sidebar-nav a[href^="#"]');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-10% 0px -70% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const targetId = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + targetId) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                if(section.getAttribute('id')) {
+                    observer.observe(section);
+                }
+            });
+        });
+    </script>
+
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Revenue & Reservations Chart
+            const ctxRev = document.getElementById('revenueChart').getContext('2d');
+            window.revenueChart = new Chart(ctxRev, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [
+                        {
+                            label: 'Reservations',
+                            type: 'line',
+                            data: [12, 19, 15, 25, 42, 55, 30],
+                            borderColor: '#D4AF37',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Revenue ($)',
+                            type: 'bar',
+                            data: [800, 1200, 1050, 1800, 3200, 4500, 2100],
+                            backgroundColor: 'rgba(212, 175, 55, 0.4)',
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: document.documentElement.classList.contains('light-mode') ? '#132C24' : '#EAEAEA', font: { family: 'Montserrat' } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: document.documentElement.classList.contains('light-mode') ? '#2C4A3E' : '#A0AAB2' }, grid: { color: document.documentElement.classList.contains('light-mode') ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)' } },
+                        y: { 
+                            type: 'linear', position: 'left',
+                            ticks: { color: document.documentElement.classList.contains('light-mode') ? '#2C4A3E' : '#A0AAB2' }, grid: { color: document.documentElement.classList.contains('light-mode') ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)' } 
+                        },
+                        y1: {
+                            type: 'linear', position: 'right',
+                            ticks: { color: document.documentElement.classList.contains('light-mode') ? '#2C4A3E' : '#A0AAB2' }, grid: { drawOnChartArea: false }
+                        }
+                    }
+                }
+            });
+
+            // Popular Mocktails Doughnut Chart
+            const ctxPop = document.getElementById('popularChart').getContext('2d');
+            window.popularChart = new Chart(ctxPop, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Midnight Smokescreen', 'Botanical Garden', 'Citrus Mirage', 'Oak Alternatives'],
+                    datasets: [{
+                        data: [40, 25, 20, 15],
+                        backgroundColor: [
+                            '#D4AF37',
+                            '#132C24',
+                            'rgba(212, 175, 55, 0.6)',
+                            'var(--card-bg-hover)'
+                        ],
+                        borderColor: 'rgba(10, 25, 20, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { color: document.documentElement.classList.contains('light-mode') ? '#132C24' : '#EAEAEA', font: { family: 'Montserrat' } } }
+                    }
+                }
+            });
+        });
+
+        window.updateChartColors = function(isLight) {
+            const textColor = isLight ? '#132C24' : '#EAEAEA';
+            const gridColor = isLight ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)';
+            
+            if (window.revenueChart) {
+                window.revenueChart.options.plugins.legend.labels.color = textColor;
+                window.revenueChart.options.scales.x.ticks.color = textColor;
+                window.revenueChart.options.scales.x.grid.color = gridColor;
+                window.revenueChart.options.scales.y.ticks.color = textColor;
+                window.revenueChart.options.scales.y.grid.color = gridColor;
+                window.revenueChart.options.scales.y1.ticks.color = textColor;
+                window.revenueChart.update();
+            }
+            if (window.popularChart) {
+                window.popularChart.options.plugins.legend.labels.color = textColor;
+                window.popularChart.update();
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Savor - Specialty Mocktail Bar - User Dashboard">
+    <title>Savor | Member Dashboard</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M3 2h18L12 12z'/><line x1='12' y1='12' x2='12' y2='22'/><line x1='8' y1='22' x2='16' y2='22'/></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light-mode');
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 2h18L12 12z"/>
+                        <line x1="12" y1="12" x2="12" y2="22"/>
+                        <line x1="8" y1="22" x2="16" y2="22"/>
+                    </svg>
+                    Savor
+                </a>
+            </div>
+            
+
+            <nav class="nav-menu">
+            <div class="nav-actions" style="display: flex; align-items: center; gap: 15px;">
+                
+                <button class="theme-toggle-btn" aria-label="Toggle light/dark mode"></button>
+                <button id="dir-toggle" class="dir-toggle-btn" aria-label="Toggle layout direction">LTR</button>
+            </div>
+            </nav>
+            <button class="hamburger" aria-label="Toggle mobile menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <ul class="sidebar-nav">
+                <li><a href="#overview" class="active">Overview</a></li>
+                <li><a href="#quick-actions">Quick Actions</a></li>
+                <li><a href="#reservations">Reservations & Flights</a></li>
+                <li><a href="#recipe-library">Recipe Library</a></li>
+                <li><a href="#favorites">My Favorites</a></li>
+                <li><a href="#settings">Account Settings</a></li>
+                <li style="margin-top: auto; border-top: 1px solid rgba(212,175,55,0.2); padding-top: 15px;"><a href="index.html">Log Out</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Section 1: Header / Loyalty Tracker -->
+            <section id="overview" class="dash-header">
+                <div>
+                    <h1>Welcome, Jordan</h1>
+                    <p class="sub-text" style="margin-bottom: 0;">Sober Social Club - Gold Tier Member</p>
+                </div>
+                <div style="width: 300px; text-align: right;">
+                    <h3>1,250 Points</h3>
+                    <p class="card-small-text">250 points away from Platinum Tier</p>
+                    <div class="loyalty-tracker">
+                        <div class="loyalty-progress" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 1.5: Points Activity -->
+            <section id="points-activity" style="margin-bottom: 50px;">
+                <h2>Points Activity</h2>
+                <p class="section-subtext">Track your Sober Social Club loyalty points over time.</p>
+                <div class="dash-card" style="width: 100%;">
+                    <canvas id="pointsChart" style="max-height: 300px;"></canvas>
+                </div>
+            </section>
+            <!-- Section 2: Quick Actions -->
+            <section id="quick-actions" class="dash-grid">
+                <div class="dash-card">
+                    <h2>Next Reservation</h2>
+                    <h3>Friday, 8:00 PM</h3>
+                    <p class="sub-text">Table for 2 - Main Lounge</p>
+                    <button class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.9rem;">Manage Booking</button>
+                </div>
+                <div class="dash-card">
+                    <h2>Sober Social Club</h2>
+                    <h3>Upcoming Mixology Mixer</h3>
+                    <p class="sub-text">Saturday, 6:00 PM - Exclusive Members Only</p>
+                    <button class="btn btn-primary" style="padding: 8px 15px; font-size: 0.9rem;">RSVP Now</button>
+                </div>
+            </section>
+
+            <!-- Section 3: Reservations & Tasting Flights -->
+            <section id="reservations" style="margin-bottom: 50px;">
+                <h2>Your Tasting Flights</h2>
+                <div class="dash-grid">
+                    <div class="dash-card">
+                        <h3>Botanical Journey Flight</h3>
+                        <p class="sub-text">Explore 4 unique herbaceous and floral extractions.</p>
+                        <h4 style="margin-top: 10px;">Status: Completed</h4>
+                        <button class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.9rem; margin-top: 10px;">View Menu</button>
+                    </div>
+                    <div class="dash-card">
+                        <h3>The Smoke & Oak Experience</h3>
+                        <p class="sub-text">A selection of deep, complex, barrel-aged alternatives.</p>
+                        <h4 style="margin-top: 10px;">Status: Book Now</h4>
+                        <button class="btn btn-primary" style="padding: 8px 15px; font-size: 0.9rem; margin-top: 10px;">Book Flight</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Recipe Library -->
+            <section id="recipe-library" style="margin-bottom: 50px;">
+                <h2>Member Recipe Library</h2>
+                <p class="sub-text">Exclusive spirit-free guides for home crafting.</p>
+                <div class="dash-grid">
+                    <div class="dash-card" style="background: linear-gradient(135deg, var(--bg-overlay), var(--card-bg-hover));">
+                        <h3>Oleo-Saccharum Guide</h3>
+                        <p class="card-small-text">Mastering citrus oil extraction for balanced sweetness.</p>
+                        <h4 style="margin-top: 20px;"><a href="#" style="color: var(--accent-gold); text-decoration: none;">Download PDF &rarr;</a></h4>
+                    </div>
+                    <div class="dash-card" style="background: linear-gradient(135deg, var(--bg-overlay), var(--card-bg-hover));">
+                        <h3>The Midnight Smokescreen</h3>
+                        <p class="card-small-text">Step-by-step recreation of our signature smoked mocktail.</p>
+                        <h4 style="margin-top: 20px;"><a href="#" style="color: var(--accent-gold); text-decoration: none;">View Recipe &rarr;</a></h4>
+                    </div>
+                    <div class="dash-card" style="background: linear-gradient(135deg, var(--bg-overlay), var(--card-bg-hover));">
+                        <h3>Non-Alcoholic Bitters</h3>
+                        <p class="card-small-text">Crafting aromatic bitters using glycerin and spices.</p>
+                        <h4 style="margin-top: 20px;"><a href="#" style="color: var(--accent-gold); text-decoration: none;">Watch Video &rarr;</a></h4>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: My Favorites -->
+            <section id="favorites" style="margin-bottom: 50px;">
+                <h2>My Favorite Drinks</h2>
+                <p class="sub-text">Quickly reorder your highest rated mocktails.</p>
+                <div class="dash-grid">
+                    <div class="dash-card" style="border-left: 3px solid var(--accent-gold);">
+                        <h3>Citrus Mirage</h3>
+                        <p class="card-small-text">Rated 5 Stars on Aug 12.</p>
+                        <h4 style="margin-top: 10px; font-size: 1.1rem;">Pre-order for next visit</h4>
+                    </div>
+                    <div class="dash-card" style="border-left: 3px solid var(--accent-gold);">
+                        <h3>The Botanical Garden</h3>
+                        <p class="card-small-text">Rated 4.5 Stars on Jul 04.</p>
+                        <h4 style="margin-top: 10px; font-size: 1.1rem;">Pre-order for next visit</h4>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Account Settings -->
+            <section id="settings">
+                <h2>Account Settings</h2>
+                <p class="sub-text">Manage your membership preferences.</p>
+                <div style="background: var(--card-bg); border: 1px solid rgba(212, 175, 55, 0.15); padding: 30px; border-radius: var(--border-radius);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 15px; margin-bottom: 15px;">
+                        <div>
+                            <h3>Dietary Preferences</h3>
+                            <p class="card-small-text">Currently: Gluten-Free, No Added Sugar</p>
+                        </div>
+                        <button class="btn btn-secondary" style="padding: 5px 15px; font-size: 0.8rem;">Edit</button>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3>Membership Billing</h3>
+                            <p class="card-small-text">Renews automatically on Nov 1, 2026</p>
+                        </div>
+                        <button class="btn btn-secondary" style="padding: 5px 15px; font-size: 0.8rem;">Manage</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Intersection Observer for scroll spy highlighting
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.dashboard-main section');
+            const navLinks = document.querySelectorAll('.sidebar-nav a[href^="#"]');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-10% 0px -70% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const targetId = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + targetId) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                if(section.getAttribute('id')) {
+                    observer.observe(section);
+                }
+            });
+        });
+    </script>
+
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('pointsChart').getContext('2d');
+            window.pointsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Points Earned',
+                        data: [150, 300, 250, 450, 800, 1250],
+                        borderColor: '#D4AF37',
+                        backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: document.documentElement.classList.contains('light-mode') ? '#132C24' : '#EAEAEA', font: { family: 'Montserrat' } }
+                        }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#A0AAB2', font: { family: 'Montserrat' } }, grid: { color: document.documentElement.classList.contains('light-mode') ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)' } },
+                        y: { ticks: { color: '#A0AAB2', font: { family: 'Montserrat' } }, grid: { color: document.documentElement.classList.contains('light-mode') ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)' } }
+                    }
+                }
+            });
+        });
+        // Add dynamic color updater
+        window.updateChartColors = function(isLight) {
+            if (window.pointsChart) {
+                const textColor = isLight ? '#132C24' : '#EAEAEA';
+                const gridColor = isLight ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)';
+                window.pointsChart.options.plugins.legend.labels.color = textColor;
+                window.pointsChart.options.scales.x.ticks.color = textColor;
+                window.pointsChart.options.scales.x.grid.color = gridColor;
+                window.pointsChart.options.scales.y.ticks.color = textColor;
+                window.pointsChart.options.scales.y.grid.color = gridColor;
+                window.pointsChart.update();
+            }
+        };
+    </script>
+</body>
+</html>

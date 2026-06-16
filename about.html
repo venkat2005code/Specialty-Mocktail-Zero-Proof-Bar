@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Savor - Specialty Mocktail Bar - About Us">
+    <title>Savor | About Us</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M3 2h18L12 12z'/><line x1='12' y1='12' x2='12' y2='22'/><line x1='8' y1='22' x2='16' y2='22'/></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light-mode');
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 2h18L12 12z"/>
+                        <line x1="12" y1="12" x2="12" y2="22"/>
+                        <line x1="8" y1="22" x2="16" y2="22"/>
+                    </svg>
+                    Savor
+                </a>
+            </div>
+            
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item dropdown">
+                        <a href="index.html">Home</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home 1</a></li>
+                            <li><a href="home-2.html">Home 2</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="about.html" style="color: var(--accent-gold);">About</a></li>
+                    <li class="nav-item"><a href="services.html">Services</a></li>
+                    <li class="nav-item"><a href="contact.html">Contact</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="#dashboard">Dashboard</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="user-dashboard.html">User Dashboard</a></li>
+                            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="nav-actions" style="display: flex; align-items: center; gap: 15px;">
+                    <a href="login.html" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.9rem; margin-right: 5px; white-space: nowrap;">Sign In</a>
+                    <button class="theme-toggle-btn" aria-label="Toggle light/dark mode"></button>
+                    <button id="dir-toggle" class="dir-toggle-btn" aria-label="Toggle layout direction">LTR</button>
+                </div>
+            </nav>
+            <button class="hamburger" aria-label="Toggle mobile menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Section 1: Hero -->
+    <section class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 50px; background: linear-gradient(to top, var(--bg-overlay-alt), transparent), url('https://images.unsplash.com/photo-1738168089133-bc7b6e440ca7?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fFBpb25lZXJpbmclMjB0aGUlMjBzcGlyaXQtZnJlZSUyMHJldm9sdXRpb24ufGVufDB8fDB8fHww') center/cover;">
+        <div class="hero-content">
+            <h1>Our Story</h1>
+            <p class="sub-text">Pioneering the spirit-free revolution.</p>
+        </div>
+    </section>
+
+    <!-- Section 2: Timeline Layout (Side) -->
+    <section id="history" class="section about">
+        <div class="container">
+            <h2>The Journey</h2>
+            <p class="section-subtext">How a simple idea became a cultural movement.</p>
+            
+            <div class="side-timeline">
+                <div style="margin-bottom: 40px;">
+                    <h3 style="color: var(--accent-gold); font-size: 2rem;">2020: The Inception</h3>
+                    <p class="sub-text">Disillusioned by the lack of sophisticated options for non-drinkers, our founders began experimenting with botanical distillates in a small Brooklyn kitchen.</p>
+                </div>
+                <div style="margin-bottom: 40px;">
+                    <h3 style="color: var(--accent-gold); font-size: 2rem;">2022: The First Pour</h3>
+                    <p class="sub-text">We opened our doors as a pop-up, serving our signature 'Midnight Smokescreen' to critical acclaim. The line wrapped around the block.</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--accent-gold); font-size: 2rem;">2024: The Flagship</h3>
+                    <p class="sub-text">Savor established its permanent home, becoming the city's premier destination for elevated, alcohol-free socializing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Founders (Circular Portrait Layout) -->
+    <section id="founders" class="section">
+        <div class="container">
+            <h2>The Masterminds</h2>
+            <p class="section-subtext">Meet the architects of flavor.</p>
+            
+            <div class="portrait-flex">
+                <div class="portrait-img" style="background-image: url('https://images.unsplash.com/photo-1649314989130-7c2a01345c6a?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fEhlYWQlMjBNaXhvbG9naXN0JTIwJTI2JTIwQ28tRm91bmRlciUzQ3xlbnwwfHwwfHx8MA%3D%3D'); background-size: cover; background-position: center;"></div>
+                <div>
+                    <h3>Jordan Lee</h3>
+                    <h4>Head Mixologist & Co-Founder</h4>
+                    <p class="sub-text" style="margin-bottom: 0;">Former head bartender at a Michelin-starred restaurant, Jordan traded spirits for botanicals to explore the boundaries of extraction, fermentation, and preservation.</p>
+                </div>
+            </div>
+
+            <div class="portrait-flex" style="flex-direction: row-reverse;">
+                <div class="portrait-img" style="background-image: url('https://plus.unsplash.com/premium_photo-1661730016638-9b6c8862f80d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fEhlYWQlMjBNaXhvbG9naXN0JTIwJTI2JTIwQ28tRm91bmRlciUzQ3xlbnwwfHwwfHx8MA%3D%3D'); background-size: cover; background-position: center;"></div>
+                <div style="text-align: right;">
+                    <h3>Eleanor Rossi</h3>
+                    <h4>Flavor Architect & Co-Founder</h4>
+                    <p class="sub-text" style="margin-bottom: 0;">With a background in botany and perfumery, Eleanor designs the aromatic profiles of our drinks, ensuring every sip is a multi-sensory experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Philosophy (Magazine Editorial Layout) -->
+    <section id="philosophy" class="section about">
+        <div class="container">
+            <h2 style="font-size: 3.5rem; text-align: left; border-bottom: 2px solid var(--accent-gold); padding-bottom: 20px; margin-bottom: 40px;">The Philosophy of Subtraction</h2>
+            <div class="magazine-layout">
+                <p class="drop-cap sub-text">A mocktail shouldn't just be a cocktail minus the alcohol. It should be a complex, balanced beverage in its own right. For too long, those choosing to abstain were handed cloyingly sweet juices or flat sodas. We decided it was time to treat our ingredients with the same reverence as a master distiller.</p>
+                <p class="sub-text">By focusing on tannins, acidity, and aromatic compounds, we build flavor profiles from the ground up. Our process involves weeks of cold-pressing, sous-vide infusion, and fat-washing with zero-proof alternatives. The result is a drink that commands your attention, forces you to sip slowly, and leaves a lasting impression on your palate long after the glass is empty.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Awards & Recognition -->
+    <section id="awards" class="section">
+        <div class="container">
+            <h2 style="text-align: center;">Accolades</h2>
+            <p class="section-subtext">Recognized for excellence.</p>
+            <div class="cards-grid">
+                <div class="card" style="text-align: center;">
+                    <div style="color: var(--accent-gold); font-size: 2rem; margin-bottom: 15px;">★</div>
+                    <h3>Best New Bar Concept</h3>
+                    <p class="card-small-text">Hospitality Awards 2023</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="color: var(--accent-gold); font-size: 2rem; margin-bottom: 15px;">★</div>
+                    <h3>Innovator of the Year</h3>
+                    <p class="card-small-text">Beverage Digest 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Sustainability -->
+    <section id="sustainability" class="section about">
+        <div class="container" style="text-align: center;">
+            <h2>Commitment to the Earth</h2>
+            <p class="sub-text" style="max-width: 800px; margin: 0 auto;">We use closed-loop garnishing systems, compost all botanical waste, and source 90% of our herbs from local, pesticide-free urban farms.</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+
+    <!-- Footer -->
+    <!-- Footer -->
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer class="site-footer" style="text-align: left;">
+        <div class="container footer-container" style="text-align: left;">
+            <div class="footer-brand" style="text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
+                <a href="index.html" class="footer-logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--accent-gold); margin-bottom: 20px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-gold);">
+                        <path d="M3 2h18L12 12z"/>
+                        <line x1="12" y1="12" x2="12" y2="22"/>
+                        <line x1="8" y1="22" x2="16" y2="22"/>
+                    </svg>
+                    <h2 style="margin-bottom: 0; color: var(--accent-gold); text-decoration: none;">Savor</h2>
+                </a>
+                <p class="sub-text" style="text-align: left;">The premium zero-proof experience. Elevating the art of the mocktail.</p>
+                <div class="footer-newsletter" style="margin-top: 20px; width: 100%;">
+                    <h4 style="margin-bottom: 10px; font-size: 1rem; text-align: left;">Join our Newsletter</h4>
+                    <div style="display: flex; gap: 5px; width: 100%;">
+                        <input type="email" placeholder="Email Address" style="flex: 1; padding: 10px; background: rgba(10, 25, 20, 0.8); border: 1px solid var(--accent-gold); color: white; border-radius: 4px; font-family: var(--font-body); min-width: 0;">
+                        <button class="btn btn-primary" style="padding: 10px 15px; font-size: 0.9rem; flex-shrink: 0;">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-links" style="display: flex; flex-direction: column; align-items: flex-start;">
+                <h4 style="text-align: left;">Explore</h4>
+                <ul style="text-align: left; list-style: none; padding: 0;">
+                    <li style="margin-bottom: 15px;"><a href="index.html" style="text-decoration: none; color: var(--text-secondary);">Home</a></li>
+                    <li style="margin-bottom: 15px;"><a href="about.html" style="text-decoration: none; color: var(--text-secondary);">Our Story</a></li>
+                    <li style="margin-bottom: 15px;"><a href="services.html" style="text-decoration: none; color: var(--text-secondary);">Experiences</a></li>
+                    <li style="margin-bottom: 15px;"><a href="contact.html" style="text-decoration: none; color: var(--text-secondary);">Reservations</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact" style="display: flex; flex-direction: column; align-items: flex-start;">
+                <h4 style="text-align: left;">Contact Us</h4>
+                <p style="text-align: left; margin-bottom: 15px;">123 Emerald Avenue<br>New York, NY 10001</p>
+                <p style="text-align: left; margin-bottom: 15px;">info@savorbar.com<br>+1 (555) 123-4567</p>
+                <h4 style="margin-top: 20px; font-size: 1rem; text-align: left;">Hours</h4>
+                <p style="font-size: 0.9rem; text-align: left;">Wed - Sun: 5:00 PM - 12:00 AM<br>Mon & Tue: Closed</p>
+            </div>
+            <div class="footer-social" style="display: flex; flex-direction: column; align-items: flex-start;">
+                <h4 style="text-align: left;">Follow Us</h4>
+                <div class="social-icons" style="margin-bottom: 20px; justify-content: flex-start; display: flex; gap: 15px;">
+                                        <a href="#" style="text-decoration: none;" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="#" style="text-decoration: none;" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <a href="#" style="text-decoration: none;" aria-label="X (Twitter)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
+                    </a>
+                </div>
+                <h4 style="font-size: 1rem; text-align: left;">Legal</h4>
+                <ul style="list-style: none; padding: 0; text-align: left;">
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">Privacy Policy</a></li>
+                    <li><a href="#" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom" style="text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.1); padding-top: 30px;">
+            <p>&copy; 2026 Savor Bar. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
