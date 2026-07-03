@@ -19,8 +19,8 @@
     --font-body: 'Montserrat', sans-serif;
 
     /* Spacing & Sizes */
-    --nav-height: 80px;
-    --section-pad: 100px 20px;
+    --nav-height: 60px;
+    --section-pad: 120px 0;
     --border-radius: 8px;
     --card-bg: rgba(19, 44, 36, 0.8);
     --card-bg-hover: rgba(19, 44, 36, 1);
@@ -32,6 +32,7 @@
     --surface-alpha-70: rgba(10, 25, 20, 0.7);
     --surface-alpha-80: rgba(10, 25, 20, 0.8);
     --surface-alpha-85: rgba(10, 25, 20, 0.85);
+    --bg-transparent: transparent;
 
     /* Transition for theme switching */
     --transition: all 0.3s ease;
@@ -56,6 +57,7 @@
     --glass-bg: rgba(244, 247, 246, 0.95);
     --bg-overlay: rgba(244, 247, 246, 0.9);
     --bg-overlay-alt: rgba(244, 247, 246, 0.9);
+    --bg-transparent: rgba(244, 247, 246, 0.75);
     --surface-alpha-40: rgba(255, 255, 255, 0.4);
     --surface-alpha-60: rgba(255, 255, 255, 0.6);
     --surface-alpha-70: rgba(255, 255, 255, 0.7);
@@ -109,7 +111,7 @@ h3,
 h4 {
     font-family: var(--font-heading);
     color: var(--accent-gold);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.2;
     margin-bottom: 1rem;
 }
@@ -130,7 +132,7 @@ h3 {
 
 h4 {
     font-size: 1.25rem;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 /* Subtext & Contrast Requirements */
@@ -148,14 +150,14 @@ h4 {
     font-weight: 500;
     text-align: center;
     max-width: 600px;
-    margin: 0 auto 3rem auto;
+    margin: 0 auto 4rem auto;
 }
 
 .card-small-text {
     font-size: 1.05rem;
     color: var(--text-primary);
     /* High contrast */
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.6;
 }
 
@@ -163,6 +165,7 @@ h4 {
 .container {
     max-width: 1200px;
     margin: 0 auto;
+    padding: 0 20px;
 }
 
 /* Navigation - Glassmorphism */
@@ -216,7 +219,7 @@ h4 {
 .logo a {
     font-family: var(--font-heading);
     font-size: 1.8rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--accent-gold);
     text-decoration: none;
     letter-spacing: 1px;
@@ -426,7 +429,7 @@ h4 {
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 50px;
+    gap: 60px;
     align-items: center;
 }
 
@@ -440,6 +443,12 @@ h4 {
     align-items: center;
     justify-content: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.about-image-placeholder:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
 }
 
 .image-text {
@@ -506,7 +515,7 @@ h4 {
 .testimonial-card h4 {
     margin-top: 20px;
     margin-bottom: 0;
-    text-align: right;
+    text-align: end;
     font-size: 1.1rem;
 }
 
@@ -572,7 +581,7 @@ footer {
 [dir="rtl"] {
     /* General direction */
     direction: rtl;
-    text-align: right;
+    text-align: end;
 }
 
 
@@ -595,7 +604,7 @@ footer {
 }
 
 [dir="rtl"] .testimonial-card h4 {
-    text-align: left;
+    text-align: start;
 }
 
 /* Responsive */
@@ -797,14 +806,14 @@ footer {
 .dash-table th,
 .dash-table td {
     padding: 15px;
-    text-align: left;
+    text-align: start;
     border-bottom: 1px solid rgba(212, 175, 55, 0.1);
     color: var(--text-secondary);
 }
 
 [dir="rtl"] .dash-table th,
 [dir="rtl"] .dash-table td {
-    text-align: right;
+    text-align: end;
 }
 
 .dash-table th {
@@ -1004,7 +1013,7 @@ footer {
 
 .timeline-left {
     left: 0;
-    text-align: right;
+    text-align: end;
 }
 
 .timeline-right {
@@ -1082,7 +1091,7 @@ footer {
         width: 100%;
         padding-left: 70px;
         padding-right: 25px;
-        text-align: left;
+        text-align: start;
     }
 
     .timeline-left,
@@ -1158,8 +1167,8 @@ footer {
 .bento-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 200px;
-    gap: 30px;
+    grid-auto-rows: minmax(250px, auto);
+    gap: 40px;
 }
 
 .bento-item {
@@ -1170,12 +1179,30 @@ footer {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.bento-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    border-color: rgba(212, 175, 55, 0.5);
 }
 
 .bento-item.large {
     grid-column: span 2;
     grid-row: span 2;
-    background: linear-gradient(to top, var(--bg-overlay), transparent), url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="%23132C24"/></svg>') center/cover;
+    background: linear-gradient(to top, var(--bg-overlay), var(--bg-transparent)), url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="%23132C24"/></svg>') center/cover;
+}
+
+.hover-scale {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hover-scale:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6) !important;
 }
 
 /* C. Scroll Snap & Glass Hero (home-2.html) */
@@ -1359,7 +1386,7 @@ footer {
 .site-footer {
     background: var(--bg-primary);
     border-top: 1px solid rgba(212, 175, 55, 0.1);
-    padding: 80px 20px 20px;
+    padding: 80px 0 20px;
     color: var(--text-secondary);
     font-family: var(--font-body);
 }
@@ -1373,12 +1400,12 @@ footer {
 
 .footer-brand h2 {
     font-size: 2rem;
-    text-align: left;
+    text-align: start;
     margin-bottom: 20px;
 }
 
 [dir="rtl"] .footer-brand h2 {
-    text-align: right;
+    text-align: end;
 }
 
 .footer-brand .sub-text {
@@ -1485,11 +1512,11 @@ footer {
 }
 
 .site-footer {
-    text-align: left;
+    text-align: start;
 }
 
 .site-footer .container.footer-container {
-    text-align: left;
+    text-align: start;
 }
 
 @media (max-width: 768px) {
@@ -1562,7 +1589,7 @@ a {
 
     /* Global container padding */
     .container {
-        padding: 0 15px;
+        padding: 0 20px;
     }
 
     /* Typography */
@@ -1585,7 +1612,7 @@ a {
 
     /* Navigation */
     .nav-container {
-        padding: 0 12px;
+        padding: 0 20px;
     }
 
     /* Split Hero (index.html) */
