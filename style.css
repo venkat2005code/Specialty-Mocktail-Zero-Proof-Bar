@@ -1345,6 +1345,35 @@ footer {
     color: var(--accent-gold);
 }
 
+.theme-toggle-btn:hover {
+    background: rgba(212, 175, 55, 0.2);
+}
+
+.profile-icon {
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    text-decoration: none;
+    transition: var(--transition);
+    background: var(--surface);
+}
+
+.profile-icon:hover, .profile-icon:active, .profile-icon.active {
+    background: var(--accent-gold);
+    color: var(--bg-primary) !important;
+}
+
+.profile-icon:hover svg, .profile-icon:active svg, .profile-icon.active svg {
+    color: var(--bg-primary);
+}
+
+
+
 .floating-content {
     padding: 40px;
     overflow-y: auto;
